@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla sign-in — Solar EV Charging</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 22px; }
+  pre { background: #f2f2f2; padding: 14px; border-radius: 8px; word-break: break-all; white-space: pre-wrap; font-size: 14px; }
+  button { font-size: 16px; padding: 10px 18px; border-radius: 8px; border: 1px solid #999; background: #fff; cursor: pointer; }
+  .error { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Tesla sign-in</h1>
+<p id="status">Reading the result…</p>
+<pre id="code" hidden></pre>
+<button id="copy" hidden>Copy code</button>
+<script>
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const err = params.get('error');
+  const status = document.getElementById('status');
+  const box = document.getElementById('code');
+  const btn = document.getElementById('copy');
+  if (code) {
+    status.textContent = 'Signed in. Your authorisation code is:';
+    box.textContent = code;
+    box.hidden = false;
+    btn.hidden = false;
+    btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Copied'; });
+  } else if (err) {
+    status.textContent = 'Sign-in failed: ' + err + (params.get('error_description') ? ' — ' + params.get('error_description') : '');
+    status.className = 'error';
+  } else {
+    status.textContent = 'No authorisation code in this link. Go back and sign in again.';
+  }
+</script>
+</body>
+</html>
